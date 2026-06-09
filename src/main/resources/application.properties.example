@@ -1,0 +1,17 @@
+server.port=8080
+
+# ====== Cau hinh VNPAY (moi truong SANDBOX/TEST) ======
+# URL cong thanh toan thu nghiem cua VNPAY
+vnpay.pay-url=https://sandbox.vnpayment.vn/paymentv2/vpcpay.html
+vnpay.version=2.1.0
+vnpay.command=pay
+vnpay.order-type=other
+
+# !!! THAY 2 GIA TRI DUOI DAY BANG THONG TIN MERCHANT CUA BAN !!!
+# Dang ky tai khoan sandbox tai: https://sandbox.vnpayment.vn/devreg/
+vnpay.tmn-code=YOUR_TMN_CODE
+vnpay.hash-secret=YOUR_HASH_SECRET
+
+# !!! THAY BANG DUONG DAN NGROK CUA BAN (HTTPS) !!!
+# Vi du: https://abc123.ngrok-free.app/vnpay-return
+vnpay.return-url=https://your-ngrok-url.ngrok-free.app/vnpay-return

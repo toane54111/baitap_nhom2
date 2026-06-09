@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ket qua thanh toan</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="card">
+
+    <!-- Thong bao thanh cong -->
+    <div class="status success" th:if="${success}">
+        <div class="icon">&#10003;</div>
+        <h1>Thanh toan thanh cong</h1>
+        <p th:text="${responseMessage}">Giao dich thanh cong</p>
+    </div>
+
+    <!-- Thong bao that bai -->
+    <div class="status fail" th:unless="${success}">
+        <div class="icon">&#10007;</div>
+        <h1>Giao dich that bai</h1>
+        <p th:text="${responseMessage}">Giao dich khong thanh cong</p>
+    </div>
+
+    <!-- Canh bao neu chu ky khong hop le (du lieu co the bi gia mao) -->
+    <div class="warn" th:unless="${validSignature}">
+        ⚠️ Chu ky (Secure Hash) KHONG hop le! Du lieu tra ve khong dang tin cay,
+        co the da bi thay doi tren duong truyen.
+    </div>
+    <div class="warn" th:if="${validSignature}" style="background:#dcfce7;border-color:#86efac;color:#166534;">
+        ✔ Chu ky (Secure Hash) hop le - du lieu toan ven, dung tu VNPAY.
+    </div>
+
+    <!-- Bang du lieu VNPAY tra ve -->
+    <table>
+        <tr>
+            <th>Ma don hang</th>
+            <td th:text="${orderId} ?: '-'">-</td>
+        </tr>
+        <tr>
+            <th>So tien</th>
+            <td th:text="${amount != null} ? ${amount} + ' VND' : '-'">-</td>
+        </tr>
+        <tr>
+            <th>Ngan hang thanh toan</th>
+            <td th:text="${bankCode} ?: '-'">-</td>
+        </tr>
+        <tr>
+            <th>Ma giao dich tai ngan hang</th>
+            <td th:text="${bankTranNo} ?: '-'">-</td>
+        </tr>
+        <tr>
+            <th>Ma giao dich VNPAY</th>
+            <td th:text="${transactionNo} ?: '-'">-</td>
+        </tr>
+        <tr>
+            <th>Loai the/tai khoan</th>
+            <td th:text="${cardType} ?: '-'">-</td>
+        </tr>
+        <tr>
+            <th>Thoi gian thanh toan</th>
+            <td th:text="${payDate} ?: '-'">-</td>
+        </tr>
+        <tr>
+            <th>Noi dung don hang</th>
+            <td th:text="${orderInfo} ?: '-'">-</td>
+        </tr>
+        <tr>
+            <th>Ma phan hoi (ResponseCode)</th>
+            <td th:text="${responseCode} ?: '-'">-</td>
+        </tr>
+    </table>
+
+    <a class="back" th:href="@{/}">&larr; Quay lai trang thanh toan</a>
+</div>
+</body>
+</html>

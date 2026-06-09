@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toan VNPAY</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="card">
+    <div class="brand">
+        <div class="logo">VNP</div>
+        <div>
+            <h1>Thanh toan don hang</h1>
+        </div>
+    </div>
+    <p class="subtitle">Demo tich hop cong thanh toan VNPAY (Sandbox)</p>
+
+    <!-- San pham mau co san gia -->
+    <div class="product">
+        <div class="thumb">📦</div>
+        <div>
+            <div class="name">Khoa hoc Thuong mai dien tu</div>
+            <div class="price">100.000 VND</div>
+        </div>
+    </div>
+
+    <form action="/create-payment" method="get">
+        <label for="amount">So tien thanh toan (VND)</label>
+        <input type="number" id="amount" name="amount" value="100000" min="1000" step="1000" required>
+
+        <label for="bankCode">Ngan hang (tuy chon)</label>
+        <select id="bankCode" name="bankCode">
+            <option value="">-- Cong thanh toan VNPAY --</option>
+            <option value="NCB">Ngan hang NCB (the test)</option>
+            <option value="VNPAYQR">Thanh toan quet ma QR</option>
+            <option value="VNBANK">The ATM / Tai khoan noi dia</option>
+            <option value="INTCARD">The quoc te (Visa/Master)</option>
+        </select>
+
+        <button type="submit" class="btn">Thanh toan qua VNPAY</button>
+    </form>
+
+    <div class="warn">
+        <strong>The test (sandbox):</strong> Ngan hang NCB &middot; So the 9704198526191432198 &middot;
+        Ten: NGUYEN VAN A &middot; Ngay phat hanh 07/15 &middot; OTP 123456
+    </div>
+</div>
+</body>
+</html>

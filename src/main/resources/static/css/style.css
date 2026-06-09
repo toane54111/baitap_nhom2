@@ -1,0 +1,195 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    width: 100%;
+    max-width: 520px;
+    padding: 36px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.brand .logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #005baa;
+    color: #fff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    outline: none;
+    transition: border-color .2s;
+}
+
+input[type="number"]:focus,
+select:focus {
+    border-color: #005baa;
+}
+
+.product {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    background: #f1f5f9;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.product .thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    background: #005baa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+}
+
+.product .name {
+    font-weight: 600;
+}
+
+.product .price {
+    color: #005baa;
+    font-weight: 700;
+}
+
+.btn {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #005baa;
+    color: #fff;
+    transition: background .2s;
+}
+
+.btn:hover {
+    background: #004a8c;
+}
+
+.status {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.status .icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    color: #fff;
+}
+
+.status.success .icon { background: #16a34a; }
+.status.fail .icon { background: #dc2626; }
+
+.status h1 { font-size: 24px; }
+.status.success h1 { color: #16a34a; }
+.status.fail h1 { color: #dc2626; }
+
+.status p { color: #64748b; margin-top: 6px; font-size: 14px; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    color: #64748b;
+    font-weight: 600;
+    width: 45%;
+    white-space: nowrap;
+}
+
+td { font-weight: 600; word-break: break-word; }
+
+.warn {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 24px;
+    text-align: center;
+    width: 100%;
+    color: #005baa;
+    text-decoration: none;
+    font-weight: 600;
+}
